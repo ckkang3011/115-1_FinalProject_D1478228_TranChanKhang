@@ -6,8 +6,9 @@
 
 - 學生：**陳振康（Tran Chan Khang）**
 - 學號：**D1478228**
+- 班級：**人工智慧一**
 - 學校／課程：逢甲大學　基礎程式設計(一)　授課老師 周永振
-- 日期：2026 年 12 月
+- 日期：2026 年 12 月 21 日
 
 ---
 
@@ -182,9 +183,9 @@ Wi-Fi → broker `mqtt.clearsky.idv.tw` 連接埠 8883（TLS）。**伺服器規
 
 **參考資料：** 課程各週投影片（MQTT、Node-RED Dashboard 2.0）；`umqtt.simple`（MicroPython）、`paho-mqtt` 2.x、`uv` 文件。
 
-**AI 使用聲明－工具：Claude（Anthropic），在 Claude Code 中使用。**
+**AI 使用聲明－工具：Claude（Anthropic，Claude Code）；ChatGPT（OpenAI，只用於檢查）。**
 
-- **用於：** 產生 `esp32/main.py`、`src/*.py` 的草稿、`assert` 測試、修改 Node-RED flow、文件與示意圖；撰寫並執行小程式找出伺服器的規則。
+- **用於：** Claude：產生 `esp32/main.py`、`src/*.py` 的草稿、`assert` 測試、修改 Node-RED flow、文件與示意圖，並撰寫小程式（找出伺服器規則、收集 `log.csv`、記錄 `offline`／`online` 時間）。ChatGPT：檢查 GitHub 儲存庫、重跑 19 項自動測試（學生回報全部通過）。
 - **不用於：** 組裝電路、接線、啟動水泵、錄影與口頭說明（由本人動手，以自己的聲音完成）。
-- **我自己做並驗證：** 自己組裝並排除硬體問題、在真實開發板上執行前一版。**【學生填寫：我讀過、修改、調整了 AI 草稿的哪些地方；E 組哪些案例是我自己跑的】**
+- **我自己做並驗證：** 自己組裝並排除硬體問題；在真實開發板上親自執行 E1、E2、E5、E6、E8、E9、E10 並回報結果；發現 LED test 後燈不恢復，AI 修正後我重測通過；**E3、E4 沒有執行，如實標示**；決定文件用繁體中文、程式用英文；用自己的 GitHub 帳號建立公開儲存庫。
 - 詳細內容：`docs/ai_declaration.md`。

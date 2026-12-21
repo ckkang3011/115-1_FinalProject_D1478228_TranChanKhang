@@ -1,6 +1,6 @@
 # 免觸碰智慧倒水機（ESP32 + MQTT + Node-RED）
 
-**學生：** D1478228　陳振康（Tran Chan Khang）　逢甲大學　基礎程式設計(一) 115-1　授課老師：周永振
+**學生：** D1478228　陳振康（Tran Chan Khang）　班級：人工智慧一　逢甲大學　基礎程式設計(一) 115-1　授課老師：周永振
 
 把杯子放在超音波感測器下方，機器就會自動倒水幾秒後停止，不需要用手碰任何按鈕。
 ESP32 會把杯數、溫度、濕度透過 MQTT 傳出；Node-RED 在儀表板顯示，並可從儀表板把指令傳回機器。
@@ -40,7 +40,7 @@ MVP（最小可行產品）：有杯子就自動倒水、杯子被拿走就立�
 | M4 Node-RED 儀表板 | `flow.json` 可匯入；儀表、圖表、按鈕用真實資料顯示 | ✅ 完成 |
 | M5 電腦端 Python | 選單（`input()`、f-string）、存 csv／json、統計、遞迴重試；自動測試 6/6；用真實資料產生 `data/log.csv` | ✅ 完成 |
 | M6 測試與文件 | 測試案例表、README、簡報；E3（拔 DHT）、E4（關 Wi-Fi）沒有執行，如實記錄 | ✅ 完成（E3、E4 除外） |
-| M7 繳交 | 展示影片（本人配音）、AI 使用聲明（學生填寫）、最終 ZIP；建議 12/22 前上傳，截止 2026-12-23 17:00 | ⏳ 進行中 |
+| M7 繳交 | 展示影片（本人配音）、AI 使用聲明（已寫好）、最終 ZIP；建議 12/22 前上傳，截止 2026-12-23 17:00 | ⏳ 進行中（影片尚未錄製） |
 
 **範圍取捨：** 這次一定要做的（MVP）是自動倒水、拿走杯子即停、狀態上傳與儀表板；
 依水位停止、缺水警示、依日期的統計、多台機器留給未來，原因見上方。
@@ -153,6 +153,7 @@ uv run src/main.py                                 # 選單：1 接收並存檔�
 
 參考資料：課程各週投影片（MQTT、Node-RED Dashboard 2.0）；MicroPython `umqtt.simple` 文件；`paho-mqtt` 2.x 文件；`uv` 文件。
 
-**AI 使用聲明：** 見 [docs/ai_declaration.md](docs/ai_declaration.md)（內容與簡報最後一頁相同）。
+**AI 使用聲明：** 使用的工具是 Claude（Claude Code，產生草稿與除錯）與 ChatGPT（只用於檢查）。
+具體內容（AI 做了什麼、沒做什麼、學生自己做並驗證了什麼）見 [docs/ai_declaration.md](docs/ai_declaration.md)，與簡報最後一頁相同。
 
 測試案例與結果：[docs/test_cases.md](docs/test_cases.md)。
