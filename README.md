@@ -2,6 +2,8 @@
 
 **學生：** D1478228　陳振康（Tran Chan Khang）　班級：人工智慧一　逢甲大學　基礎程式設計(一) 115-1　授課老師：周永振
 
+**GitHub 儲存庫（公開）：** <https://github.com/ckkang3011/115-1_FinalProject_D1478228_TranChanKhang>
+
 把杯子放在超音波感測器下方，機器就會自動倒水幾秒後停止，不需要用手碰任何按鈕。
 ESP32 會把杯數、溫度、濕度透過 MQTT 傳出；Node-RED 在儀表板顯示，並可從儀表板把指令傳回機器。
 

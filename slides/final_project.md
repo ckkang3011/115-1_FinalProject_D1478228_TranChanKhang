@@ -9,6 +9,7 @@
 - 班級：**人工智慧一**
 - 學校／課程：逢甲大學　基礎程式設計(一)　授課老師 周永振
 - 日期：2026 年 12 月 21 日
+- GitHub：<https://github.com/ckkang3011/115-1_FinalProject_D1478228_TranChanKhang>
 
 ---
 
