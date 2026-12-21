@@ -1,0 +1,16 @@
+# Secrets: never upload the real files, only the *.example.py templates
+esp32/wifi_config.py
+src/pc_config.py
+
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+
+# Data logs made at run time (keep the folder with .gitkeep)
+data/*.csv
+data/*.json
+!data/.gitkeep
+
+# Big files are handed in inside the zip, not in git
+video/*.mp4
