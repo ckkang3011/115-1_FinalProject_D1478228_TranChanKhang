@@ -31,8 +31,9 @@ def connect_with_retry(client, host, port, wait=1, tries=5):
 
 
 def listen(config, how_many, max_seconds=60):
-    """Listen to the data topic and return a list of message texts.
+    """Listen to the data topic and return a list of (time, text) pairs.
 
+    The time is written down when each message arrives.
     Stops when we have how_many messages or max_seconds have passed.
     """
     messages = []
@@ -42,8 +43,9 @@ def listen(config, how_many, max_seconds=60):
         client.subscribe(config.TOPIC_DATA, qos=0)
 
     def on_message(client, userdata, msg):
-        """Save the text of each message."""
-        messages.append(msg.payload.decode("utf-8", errors="replace"))
+        """Save the arrival time and the text of each message."""
+        text = msg.payload.decode("utf-8", errors="replace")
+        messages.append((time.strftime("%Y-%m-%d %H:%M:%S"), text))
 
     client = make_client(config.CLIENT_ID, config.MQTT_USER, config.MQTT_PASS)
     client.on_connect = on_connect

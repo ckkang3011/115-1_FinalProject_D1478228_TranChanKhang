@@ -9,7 +9,6 @@ A small menu (CLI):
 Run:  uv run src/main.py
 """
 import os
-import time
 
 import sensor_data
 import storage
@@ -56,12 +55,12 @@ def do_listen():
     from mqtt_link import listen          # imported here: paho is only needed now
     texts = listen(config, how_many)
     saved = 0
-    for text in texts:                    # loop over the batch of messages
+    for arrived, text in texts:           # loop over the batch of (time, text) pairs
         data = sensor_data.parse_message(text)
         if data is None:
             print("Skip a bad message:", text[:60])
             continue
-        record = sensor_data.make_record(data, time.strftime("%Y-%m-%d %H:%M:%S"))
+        record = sensor_data.make_record(data, arrived)
         for alert in sensor_data.check_alerts(record):
             print("  WARNING:", alert)
         if storage.save_record(LOG_FILE, record):
