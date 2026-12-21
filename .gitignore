@@ -14,3 +14,7 @@ data/*.json
 
 # Big files are handed in inside the zip, not in git
 video/*.mp4
+
+# slide build helper files
+slides/_slides.html
+slides/_edge_profile/

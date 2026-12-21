@@ -99,3 +99,4 @@ Tài liệu tham khảo: slide các tuần của môn học (MQTT, Node-RED Dash
 **Khai báo sử dụng AI:** xem [docs/ai_declaration.md](docs/ai_declaration.md) (nội dung giống trang slide cuối cùng).
 
 Bảng ca kiểm thử và kết quả: [docs/test_cases.md](docs/test_cases.md). Giải thích từng phần code để trình bày: [docs/giai_thich_code_vi.md](docs/giai_thich_code_vi.md).
+Bảng kiểm tra tiêu chí của đề: [docs/checklist.md](docs/checklist.md).
