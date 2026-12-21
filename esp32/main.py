@@ -126,9 +126,11 @@ def on_command(topic, message):
     elif text == "unmute":
         muted = False
     elif text == "led_test":
+        old = (red.value(), green.value(), blue.value())
         for led in ((1, 0, 0), (0, 1, 0), (0, 0, 1), (0, 0, 0)):
             color(*led)
             time.sleep_ms(300)
+        color(*old)                     # go back to the color shown before the test
 
 
 def connect_mqtt():
