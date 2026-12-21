@@ -53,7 +53,9 @@
 重新啟動後程式會執行、超音波感測器可量測（無杯子時約 19.8 cm）；DHT11 第一次讀取回報 `ETIMEDOUT`，程式捕捉後繼續執行，之後可讀到溫度 21 °C、濕度 55 %。
 開發板原本設定的 Wi-Fi 在目前位置找不到；改成目前可用的 Wi-Fi（2.4 GHz）後，開發板成功連上 Wi-Fi 與 MQTT broker，
 並持續送出 `data` 訊息；從電腦用另一個 client 訂閱，14 秒內收到 1 筆 retain 的 `online` 與 3 筆 `data`（欄位與主題皆正確）。
-以上都是水泵 COM 線拔掉、沒有加水的狀態下的結果。以下 E1–E7 仍未執行。
+接著把 `node-red/flow.json` 載入 Node-RED（沿用先前已輸入的 broker 帳號），Node-RED 以 client ID `D1478228-nr` 連上 broker；
+儀表板顯示來自開發板的真實資料：distance 19.7 cm、cups 0、temperature 21 °C、humidity 55 %，且 Device 欄位為 `online`。
+以上都是水泵 COM 線拔掉、沒有加水的狀態下的結果。三個指令按鈕（Mute / Unmute / LED test）尚未在真實開發板上按過，以下 E1–E7 仍未執行。
 
 | 編號 | 類型 | 輸入／情境 | 預期結果 | 實際結果 | 判定 |
 |---|---|---|---|---|---|
