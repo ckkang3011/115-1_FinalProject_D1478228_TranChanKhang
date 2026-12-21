@@ -33,6 +33,7 @@ th { background: #eee; }
 code { font-family: Consolas, "Courier New", monospace; font-size: 0.88em; }
 img { display: block; margin: 8px auto; max-width: 100%; max-height: 470px; }
 section table ~ p img { max-height: 245px; }
+section h1 + p:last-child img { max-height: 565px; }   /* a slide with only one big figure (exploded view) */
 blockquote { margin: 10px 0; padding: 4px 18px; border-left: 4px solid #000; }
 ul { margin: 8px 0; padding-left: 26px; }
 li { margin: 4px 0; }
