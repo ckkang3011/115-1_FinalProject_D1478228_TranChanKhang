@@ -1,0 +1,939 @@
+[
+  {
+    "id": "450908dd8d3d96f5",
+    "type": "tab",
+    "label": "Flow 1",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "a10000000000001f",
+    "type": "ui-base",
+    "name": "Dashboard",
+    "path": "/dashboard",
+    "appIcon": "",
+    "includeClientData": true,
+    "acceptsClientConfig": [
+      "ui-notification",
+      "ui-control"
+    ],
+    "showPathInSidebar": false,
+    "headerContent": "page",
+    "navigationStyle": "default",
+    "titleBarStyle": "default",
+    "showReconnectNotification": true,
+    "notificationDisplayTime": 1,
+    "showDisconnectNotification": true,
+    "allowInstall": true
+  },
+  {
+    "id": "a10000000000002f",
+    "type": "ui-theme",
+    "name": "Theme",
+    "colors": {
+      "surface": "#ffffff",
+      "primary": "#1565c0",
+      "bgPage": "#e8eef4",
+      "groupBg": "#ffffff",
+      "groupOutline": "#cbd5e1"
+    },
+    "sizes": {
+      "density": "default",
+      "pagePadding": "12px",
+      "groupGap": "12px",
+      "groupBorderRadius": "8px",
+      "widgetGap": "12px"
+    }
+  },
+  {
+    "id": "a10000000000003f",
+    "type": "ui-page",
+    "name": "自動倒水機",
+    "ui": "a10000000000001f",
+    "path": "/water",
+    "icon": "cup-water",
+    "layout": "grid",
+    "theme": "a10000000000002f",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": "0",
+        "cols": "3"
+      },
+      {
+        "name": "Tablet",
+        "px": "576",
+        "cols": "6"
+      },
+      {
+        "name": "Small Desktop",
+        "px": "768",
+        "cols": "9"
+      },
+      {
+        "name": "Desktop",
+        "px": "1024",
+        "cols": "12"
+      }
+    ],
+    "order": 1,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "a10000000000004f",
+    "type": "ui-group",
+    "name": "倒水機",
+    "page": "a10000000000003f",
+    "width": 6,
+    "height": 1,
+    "order": 1,
+    "showTitle": false,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "b10000000000001f",
+    "type": "ui-page",
+    "name": "ESP32-倒水機",
+    "ui": "a10000000000001f",
+    "path": "/data",
+    "icon": "cup-water",
+    "layout": "grid",
+    "theme": "a10000000000002f",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": "0",
+        "cols": "3"
+      },
+      {
+        "name": "Tablet",
+        "px": "576",
+        "cols": "6"
+      },
+      {
+        "name": "Small Desktop",
+        "px": "768",
+        "cols": "9"
+      },
+      {
+        "name": "Desktop",
+        "px": "1024",
+        "cols": "12"
+      }
+    ],
+    "order": 2,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "b10000000000002f",
+    "type": "ui-group",
+    "name": "mqtt_test",
+    "page": "b10000000000001f",
+    "width": 6,
+    "height": 1,
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "c100000000000001f",
+    "type": "mqtt-broker",
+    "name": "clearsky_8883",
+    "broker": "mqtt.clearsky.idv.tw",
+    "port": 8883,
+    "clientid": "D1478228-nr",
+    "autoConnect": true,
+    "usetls": true,
+    "protocolVersion": 4,
+    "keepalive": 60,
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": "",
+    "tls": "c100000000000002f"
+  },
+  {
+    "id": "2fcbcbacdaceb125",
+    "type": "mqtt in",
+    "z": "450908dd8d3d96f5",
+    "name": "D1478228",
+    "topic": "D1478228/aita/esp32/water/data",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "c100000000000001f",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 460,
+    "y": 580,
+    "wires": [
+      [
+        "c5fb8dc462541359",
+        "a10000000000005f"
+      ]
+    ]
+  },
+  {
+    "id": "c5fb8dc462541359",
+    "type": "debug",
+    "z": "450908dd8d3d96f5",
+    "name": "debug 1",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "false",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 620,
+    "y": 580,
+    "wires": []
+  },
+  {
+    "id": "a10000000000005f",
+    "type": "ui-template",
+    "z": "450908dd8d3d96f5",
+    "group": "a10000000000004f",
+    "page": "",
+    "ui": "",
+    "name": "倒水機面板",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n  <div class=\"wm\">\n    <div class=\"wm-top\">\n      <div class=\"wm-title\">智慧自動倒水機</div>\n      <div class=\"wm-id\">D1478228 陳振康</div>\n    </div>\n    <div class=\"wm-status\" :style=\"{ background: info.color }\">{{ info.text }}</div>\n    <div class=\"wm-row\">\n      <div class=\"wm-cup\"><div class=\"wm-water\" :class=\"{ pour: s === 'pouring', full: s === 'done' || s === 'remove cup' }\"></div></div>\n      <div class=\"wm-nums\">\n        <div class=\"wm-label\">已倒杯數</div>\n        <div class=\"wm-big\">{{ p.cups ?? 0 }} <small>杯</small></div>\n        <div class=\"wm-label\">感測距離</div>\n        <div class=\"wm-mid\">{{ p.distance ?? '--' }} <small>cm</small></div>\n      </div>\n    </div>\n    <div class=\"wm-time\">最後更新：{{ at || '尚未收到資料' }}</div>\n  </div>\n</template>\n<script>\nexport default {\n  data () { return { p: {}, at: '' } },\n  computed: {\n    s () { return this.p.status || '' },\n    info () {\n      return {\n        'ready': { text: '待機中，請放杯子', color: '#2e7d32' },\n        'pouring': { text: '倒水中…', color: '#1565c0' },\n        'done': { text: '倒水完成！', color: '#00796b' },\n        'remove cup': { text: '請取走杯子', color: '#b45309' },\n        'cup removed': { text: '杯子被移開，已停止', color: '#c62828' }\n      }[this.s] || { text: '等待連線', color: '#616161' }\n    }\n  },\n  watch: {\n    msg (m) {\n      if (m && m.payload && typeof m.payload === 'object' && m.payload.status) {\n        this.p = m.payload\n        this.at = new Date().toLocaleTimeString('zh-TW', { hour12: false })\n      }\n    }\n  }\n}\n</script>\n<style>\n.wm { font-family: \"Microsoft JhengHei\", sans-serif; color: #1f2937; padding: 8px; }\n.wm-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }\n.wm-title { font-size: 26px; font-weight: 700; }\n.wm-id { font-size: 15px; color: #4b5563; }\n.wm-status { margin: 16px 0; padding: 14px; border-radius: 8px; color: #fff; font-size: 24px; font-weight: 700; text-align: center; transition: background .3s; }\n.wm-row { display: flex; gap: 36px; align-items: center; justify-content: center; }\n.wm-cup { position: relative; width: 120px; height: 160px; border: 5px solid #64748b; border-top: 0; border-radius: 0 0 18px 18px; overflow: hidden; flex: none; }\n.wm-water { position: absolute; bottom: 0; left: 0; right: 0; height: 0; background: #38a3e8; }\n.wm-water.pour { height: 80%; transition: height 3s linear; }\n.wm-water.full { height: 80%; }\n.wm-label { font-size: 15px; color: #4b5563; }\n.wm-big { font-size: 60px; font-weight: 700; line-height: 1.1; margin-bottom: 12px; }\n.wm-mid { font-size: 32px; font-weight: 700; }\n.wm small { font-size: 18px; font-weight: 400; }\n.wm-time { margin-top: 18px; font-size: 14px; color: #4b5563; text-align: center; }\n</style>\n",
+    "noerr": 0,
+    "storeOutMessages": true,
+    "passthru": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 640,
+    "y": 660,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "b100000000000010f",
+    "type": "mqtt in",
+    "z": "450908dd8d3d96f5",
+    "name": "",
+    "topic": "D1478228/aita/esp32/water/data",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "c100000000000001f",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 180,
+    "y": 60,
+    "wires": [
+      [
+        "b100000000000011f",
+        "b100000000000012f"
+      ]
+    ]
+  },
+  {
+    "id": "b100000000000011f",
+    "type": "debug",
+    "z": "450908dd8d3d96f5",
+    "name": "debug 2",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "false",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 540,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "b100000000000012f",
+    "type": "json",
+    "z": "450908dd8d3d96f5",
+    "name": "JSON",
+    "property": "payload",
+    "action": "",
+    "pretty": false,
+    "x": 350,
+    "y": 140,
+    "wires": [
+      [
+        "b100000000000013f",
+        "b100000000000016f",
+        "b100000000000021f",
+        "b100000000000022f"
+      ]
+    ]
+  },
+  {
+    "id": "b100000000000013f",
+    "type": "function",
+    "z": "450908dd8d3d96f5",
+    "name": "function 1",
+    "func": "var p = JSON.parse( msg.payload );\nif (p.distance === null) return null;\nmsg.payload = p.distance;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 540,
+    "y": 140,
+    "wires": [
+      [
+        "b100000000000014f",
+        "b100000000000015f",
+        "b100000000000019f"
+      ]
+    ]
+  },
+  {
+    "id": "b100000000000014f",
+    "type": "ui-gauge",
+    "z": "450908dd8d3d96f5",
+    "name": "distance",
+    "group": "b10000000000002f",
+    "order": 1,
+    "value": "payload",
+    "valueType": "msg",
+    "width": 3,
+    "height": 4,
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "distance",
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "units": "cm",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#00b500"
+      },
+      {
+        "from": "10",
+        "color": "#e6e600"
+      },
+      {
+        "from": "20",
+        "color": "#ca3838"
+      }
+    ],
+    "min": 0,
+    "max": 40,
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 750,
+    "y": 140,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "b100000000000015f",
+    "type": "ui-chart",
+    "z": "450908dd8d3d96f5",
+    "group": "b10000000000002f",
+    "name": "distance_chart",
+    "label": "distance_chart",
+    "order": 3,
+    "chartType": "line",
+    "category": "distance",
+    "categoryType": "str",
+    "xAxisLabel": "",
+    "xAxisProperty": "",
+    "xAxisPropertyType": "timestamp",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "HH:mm:ss",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "",
+    "yAxisProperty": "payload",
+    "yAxisPropertyType": "msg",
+    "ymin": "0",
+    "ymax": "40",
+    "bins": 10,
+    "action": "append",
+    "stackSeries": false,
+    "pointShape": "circle",
+    "pointRadius": 4,
+    "showLegend": true,
+    "removeOlder": "3",
+    "removeOlderUnit": "60",
+    "removeOlderPoints": "",
+    "colors": [
+      "#1f77b4",
+      "#aec7e8",
+      "#ff7f0e",
+      "#2ca02c",
+      "#98df8a",
+      "#d62728",
+      "#ff9896",
+      "#9467bd",
+      "#c5b0d5"
+    ],
+    "textColor": [
+      "#666666"
+    ],
+    "textColorDefault": true,
+    "gridColor": [
+      "#e5e5e5"
+    ],
+    "gridColorDefault": true,
+    "width": 6,
+    "height": 6,
+    "className": "",
+    "interpolation": "linear",
+    "x": 770,
+    "y": 180,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "b100000000000016f",
+    "type": "function",
+    "z": "450908dd8d3d96f5",
+    "name": "function 2",
+    "func": "var p = JSON.parse( msg.payload );\nmsg.payload = p.cups;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 540,
+    "y": 220,
+    "wires": [
+      [
+        "b100000000000017f",
+        "b100000000000018f",
+        "b100000000000020f"
+      ]
+    ]
+  },
+  {
+    "id": "b100000000000017f",
+    "type": "ui-gauge",
+    "z": "450908dd8d3d96f5",
+    "name": "cups",
+    "group": "b10000000000002f",
+    "order": 2,
+    "value": "payload",
+    "valueType": "msg",
+    "width": 3,
+    "height": 4,
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "cups",
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "units": "杯",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#00b500"
+      },
+      {
+        "from": "10",
+        "color": "#e6e600"
+      },
+      {
+        "from": "15",
+        "color": "#ca3838"
+      }
+    ],
+    "min": 0,
+    "max": 20,
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 740,
+    "y": 220,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "b100000000000018f",
+    "type": "ui-chart",
+    "z": "450908dd8d3d96f5",
+    "group": "b10000000000002f",
+    "name": "cups-chart",
+    "label": "cups-chart",
+    "order": 4,
+    "chartType": "line",
+    "category": "cups",
+    "categoryType": "str",
+    "xAxisLabel": "",
+    "xAxisProperty": "",
+    "xAxisPropertyType": "timestamp",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "HH:mm:ss",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "",
+    "yAxisProperty": "payload",
+    "yAxisPropertyType": "msg",
+    "ymin": "0",
+    "ymax": "20",
+    "bins": 10,
+    "action": "append",
+    "stackSeries": false,
+    "pointShape": "circle",
+    "pointRadius": 4,
+    "showLegend": true,
+    "removeOlder": "3",
+    "removeOlderUnit": "60",
+    "removeOlderPoints": "",
+    "colors": [
+      "#1f77b4",
+      "#aec7e8",
+      "#ff7f0e",
+      "#2ca02c",
+      "#98df8a",
+      "#d62728",
+      "#ff9896",
+      "#9467bd",
+      "#c5b0d5"
+    ],
+    "textColor": [
+      "#666666"
+    ],
+    "textColorDefault": true,
+    "gridColor": [
+      "#e5e5e5"
+    ],
+    "gridColorDefault": true,
+    "width": 6,
+    "height": 6,
+    "className": "",
+    "interpolation": "linear",
+    "x": 760,
+    "y": 260,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "b100000000000019f",
+    "type": "debug",
+    "z": "450908dd8d3d96f5",
+    "name": "debug 3",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "false",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 750,
+    "y": 90,
+    "wires": []
+  },
+  {
+    "id": "b100000000000020f",
+    "type": "debug",
+    "z": "450908dd8d3d96f5",
+    "name": "debug 4",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "false",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 750,
+    "y": 310,
+    "wires": []
+  },
+  {
+    "id": "b100000000000021f",
+    "type": "function",
+    "z": "450908dd8d3d96f5",
+    "name": "function 3",
+    "func": "var p = JSON.parse( msg.payload );\nif (p.temp === null || p.temp === undefined) return null;\nmsg.payload = p.temp;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 540,
+    "y": 380,
+    "wires": [
+      [
+        "b100000000000023f"
+      ]
+    ]
+  },
+  {
+    "id": "b100000000000022f",
+    "type": "function",
+    "z": "450908dd8d3d96f5",
+    "name": "function 4",
+    "func": "var p = JSON.parse( msg.payload );\nif (p.hum === null || p.hum === undefined) return null;\nmsg.payload = p.hum;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 540,
+    "y": 440,
+    "wires": [
+      [
+        "b100000000000024f"
+      ]
+    ]
+  },
+  {
+    "id": "b100000000000023f",
+    "type": "ui-gauge",
+    "z": "450908dd8d3d96f5",
+    "name": "temperature",
+    "group": "b10000000000002f",
+    "order": 5,
+    "value": "payload",
+    "valueType": "msg",
+    "width": 3,
+    "height": 4,
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "temperature",
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "units": "°C",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#00b500"
+      },
+      {
+        "from": "15",
+        "color": "#e6e600"
+      },
+      {
+        "from": "25",
+        "color": "#ca3838"
+      }
+    ],
+    "min": 0,
+    "max": 40,
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 750,
+    "y": 380,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "b100000000000024f",
+    "type": "ui-gauge",
+    "z": "450908dd8d3d96f5",
+    "name": "humidity",
+    "group": "b10000000000002f",
+    "order": 6,
+    "value": "payload",
+    "valueType": "msg",
+    "width": 3,
+    "height": 4,
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "humidity",
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "units": "%",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": "30",
+        "color": "#00b500"
+      },
+      {
+        "from": "50",
+        "color": "#e6e600"
+      },
+      {
+        "from": "70",
+        "color": "#ca3838"
+      }
+    ],
+    "min": 30,
+    "max": 100,
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 750,
+    "y": 440,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "c100000000000002f",
+    "type": "tls-config",
+    "name": "",
+    "cert": "",
+    "key": "",
+    "ca": "",
+    "certname": "",
+    "keyname": "",
+    "caname": "",
+    "servername": "",
+    "verifyservercert": true,
+    "alpnprotocol": ""
+  },
+  {
+    "id": "d10000000000001f",
+    "type": "ui-group",
+    "name": "Device control",
+    "page": "b10000000000001f",
+    "width": 6,
+    "height": 1,
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "d100000000000010f",
+    "type": "mqtt in",
+    "z": "450908dd8d3d96f5",
+    "name": "status (LWT)",
+    "topic": "D1478228/aita/esp32/water/status",
+    "qos": "1",
+    "datatype": "utf8",
+    "broker": "c100000000000001f",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 700,
+    "wires": [
+      [
+        "d100000000000011f"
+      ]
+    ]
+  },
+  {
+    "id": "d100000000000011f",
+    "type": "ui-text",
+    "z": "450908dd8d3d96f5",
+    "group": "d10000000000001f",
+    "order": 1,
+    "width": 6,
+    "height": 1,
+    "name": "Device state",
+    "label": "Device",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "className": "",
+    "x": 400,
+    "y": 700,
+    "wires": []
+  },
+  {
+    "id": "d100000000000020f",
+    "type": "mqtt out",
+    "z": "450908dd8d3d96f5",
+    "name": "cmd",
+    "topic": "D1478228-nr/aita/esp32/water/cmd",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "c100000000000001f",
+    "x": 620,
+    "y": 780,
+    "wires": []
+  },
+  {
+    "id": "d100000000000030f",
+    "type": "ui-button",
+    "z": "450908dd8d3d96f5",
+    "group": "d10000000000001f",
+    "name": "Mute buzzer",
+    "label": "Mute buzzer",
+    "order": 2,
+    "width": 2,
+    "height": 1,
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "mute",
+    "payloadType": "str",
+    "topic": "topic",
+    "topicType": "msg",
+    "buttonColor": "",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 160,
+    "y": 760,
+    "wires": [
+      [
+        "d100000000000020f"
+      ]
+    ]
+  },
+  {
+    "id": "d100000000000031f",
+    "type": "ui-button",
+    "z": "450908dd8d3d96f5",
+    "group": "d10000000000001f",
+    "name": "Unmute buzzer",
+    "label": "Unmute buzzer",
+    "order": 3,
+    "width": 2,
+    "height": 1,
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "unmute",
+    "payloadType": "str",
+    "topic": "topic",
+    "topicType": "msg",
+    "buttonColor": "",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 160,
+    "y": 810,
+    "wires": [
+      [
+        "d100000000000020f"
+      ]
+    ]
+  },
+  {
+    "id": "d100000000000032f",
+    "type": "ui-button",
+    "z": "450908dd8d3d96f5",
+    "group": "d10000000000001f",
+    "name": "LED test",
+    "label": "LED test",
+    "order": 4,
+    "width": 2,
+    "height": 1,
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "iconPosition": "left",
+    "payload": "led_test",
+    "payloadType": "str",
+    "topic": "topic",
+    "topicType": "msg",
+    "buttonColor": "",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 160,
+    "y": 860,
+    "wires": [
+      [
+        "d100000000000020f"
+      ]
+    ]
+  }
+]
