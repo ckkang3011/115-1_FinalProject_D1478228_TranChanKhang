@@ -1,168 +1,168 @@
-# Máy rót nước thông minh không chạm
+# 免觸碰智慧倒水機
 
 **ESP32 + MQTT + Node-RED**
 
-Đồ án cuối kỳ · Lập trình Cơ bản (I) · 115-1
+期末專案 · 基礎程式設計(一) · 115-1
 
-- Sinh viên: **Trần Chấn Khang (陳振康)**
-- MSSV: **D1478228**
-- Lớp / môn: 基礎程式設計(一) 1151 · GV 周永振
-- Ngày: tháng 12 năm 2026
-
----
-
-# 1. Tình huống và điểm khó chịu
-
-- Máy lọc nước dùng chung có vòi và nút bấm: **mỗi người đều chạm tay** vào cùng một chỗ.
-- Tay ướt, tay bẩn hoặc đang cầm đồ thì rất bất tiện.
-- Hiện nay: bấm nút để mở, bấm lại để tắt. **Quên tắt thì nước tràn.**
-- Không ai biết từ xa máy có đang hoạt động không, hôm nay đã rót bao nhiêu cốc.
-
-Chưa đủ vì: chỉ có thao tác bằng tay, không tự dừng, không có thông tin về máy.
+- 學生：**陳振康（Tran Chan Khang）**
+- 學號：**D1478228**
+- 學校／課程：逢甲大學　基礎程式設計(一)　授課老師 周永振
+- 日期：2026 年 12 月
 
 ---
 
-# 2. User story và yêu cầu chức năng
+# 1. 情境與痛點
 
-> Là một **người dùng máy lọc nước cần giữ tay sạch**, tôi muốn **đặt cốc xuống là nước tự chảy và tự dừng,
-> đồng thời xem từ xa số cốc và máy còn hoạt động không**, bởi vì **chạm vào vòi hoặc nút dùng chung vừa mất vệ sinh vừa dễ làm nước tràn**.
+- 共用的飲水機有水龍頭與按鈕：**每個人都要用手碰同一個地方**。
+- 手濕、手髒或雙手拿著東西時很不方便。
+- 現況：按一下開、再按一下關。**忘記關就會溢出來。**
+- 沒有人能遠端知道機器是否在運作、今天倒了幾杯。
 
-| MVP (làm lần này) | Hướng phát triển (để sau) |
+現有做法不夠：只能手動操作、不會自動停止、也沒有機器的資訊。
+
+---
+
+# 2. 使用者故事與功能需求
+
+> 身為**需要保持雙手乾淨的飲水機使用者**，我想要**把杯子放下水就自動流出並自動停止，
+> 同時能遠端看到杯數與機器是否在運作**，因為**碰觸共用水龍頭或按鈕既不衛生，也容易讓水溢出**。
+
+| MVP（這次完成） | 未來工作 |
 |---|---|
-| Phát hiện cốc bằng siêu âm, tự rót 3 giây, tự dừng | Dừng theo mực nước thật (cảm biến mực nước / cân) |
-| Dừng ngay nếu cốc bị lấy đi giữa chừng | Báo hết nước trong bình |
-| Dashboard: khoảng cách, số cốc, nhiệt độ, độ ẩm | Biểu đồ số cốc theo ngày |
-| Trạng thái online/offline, nút tắt tiếng / thử đèn | Điều khiển nhiều máy cùng lúc |
+| 超音波偵測杯子，自動倒水 3 秒後停止 | 依實際水位停止（水位感測器／電子秤） |
+| 倒水途中杯子被拿走就立刻停止 | 水桶缺水警示 |
+| 儀表板：距離、杯數、溫度、濕度 | 依日期的杯數圖表 |
+| online/offline 狀態、靜音／LED 測試按鈕 | 同時控制多台機器 |
 
-Lý do giới hạn MVP: cảm biến đặt phía trên chỉ thấy miệng cốc, không thấy mực nước.
+限制 MVP 的原因：感測器裝在上方，只看得到杯口，看不到水位。
 
 ---
 
-# 3. Sơ đồ kiến trúc hệ thống
+# 3. 系統架構圖
 
 ![](../docs/architecture.png)
 
-Đo → gửi → nhận → hiển thị; lệnh đi ngược lại từ dashboard về ESP32.
+量測 → 傳送 → 接收 → 顯示；指令則從儀表板反向傳回 ESP32。
 
 ---
 
-# 4. Bản vẽ tách rời thiết bị
+# 4. 爆炸圖
 
 ![](../docs/exploded_view.png)
 
 ---
 
-# 5. Linh kiện và bảng đấu nối
+# 5. 材料清單與接線表
 
-| Linh kiện | Chân ESP32 | Điện áp |
+| 零件 | ESP32 腳位 | 電壓 |
 |---|---|---|
-| ESP32 DevKit | – | USB 5 V |
-| HC-SR04 siêu âm (Trig / Echo) | GPIO18 / GPIO19 | 5 V |
-| DHT11 (DATA) | GPIO4 | 3,3 V |
-| LED RGB + 3 điện trở 220 Ω (R / G / B) | GPIO16 / 17 / 5 | 3,3 V |
-| Còi buzzer thụ động | GPIO25 | 3,3 V |
-| Rơ-le (IN) → máy bơm 5 V | GPIO26 | 5 V |
+| ESP32 開發板 | – | USB 5 V |
+| HC-SR04 超音波（Trig / Echo） | GPIO18 / GPIO19 | 5 V |
+| DHT11（DATA） | GPIO4 | 3.3 V |
+| RGB LED + 3 個 220 Ω 電阻（R / G / B） | GPIO16 / 17 / 5 | 3.3 V |
+| 被動式蜂鳴器 | GPIO25 | 3.3 V |
+| 繼電器（IN）→ 5 V 水泵 | GPIO26 | 5 V |
 
 ![](img/mach1.jpg)
 
-Bảng đầy đủ (kèm chân linh kiện): `docs/wiring.md`. Thanh 3V3 và 5V không bao giờ nối với nhau.
+完整表格（含零件腳位）：`docs/wiring.md`。3V3 電源排與 5V 電源排絕不相接。
 
 ---
 
-# 6. Quy hoạch mạng và truyền thông
+# 6. 網路與通訊規劃
 
-Wi-Fi → broker `mqtt.clearsky.idv.tw` cổng 8883 (TLS). **Luật của máy chủ:** topic phải bắt đầu bằng tên thiết bị đang gửi.
+Wi-Fi → broker `mqtt.clearsky.idv.tw` 連接埠 8883（TLS）。**伺服器規則：** 主題必須以發送者的裝置名稱開頭。
 
-| Topic | Chiều | QoS | Retain |
+| 主題 | 方向 | QoS | Retain |
 |---|---|---|---|
-| `D1478228/aita/esp32/water/data` | ESP32 → broker | 0 | Không |
-| `D1478228/aita/esp32/water/status` | ESP32 → broker | 1 | **Có** (LWT `offline`) |
-| `D1478228-nr/aita/esp32/water/cmd` | Node-RED → ESP32 | 1 | Không |
-| `D1478228-pc/aita/esp32/water/cmd` | PC → ESP32 | 1 | Không |
+| `D1478228/aita/esp32/water/data` | ESP32 → broker | 0 | 否 |
+| `D1478228/aita/esp32/water/status` | ESP32 → broker | 1 | **是**（LWT `offline`） |
+| `D1478228-nr/aita/esp32/water/cmd` | Node-RED → ESP32 | 1 | 否 |
+| `D1478228-pc/aita/esp32/water/cmd` | 電腦 → ESP32 | 1 | 否 |
 
-- **data QoS 0:** số đo gửi liên tục, mất 1 tin thì 5 giây sau có tin mới.
-- **status QoS 1 + retain:** người vào sau vẫn thấy ngay máy online hay offline.
-- **cmd không retain:** nếu giữ, mỗi lần ESP32 khởi động lại sẽ nhận lại lệnh cũ.
-- **Mất kết nối:** máy chủ tự phát `offline` (LWT); Wi-Fi rớt thì máy **vẫn rót nước**, thử nối lại sau 15 giây.
+- **data 用 QoS 0：** 量測值持續送出，掉一筆 5 秒後就有新的。
+- **status 用 QoS 1 + retain：** 晚加入的人也能立刻知道機器是 online 或 offline。
+- **cmd 不 retain：** 若保留，ESP32 每次重開機都會再收到舊指令。
+- **斷線處理：** 伺服器會代發 `offline`（LWT）；Wi-Fi 中斷時機器**仍可倒水**，15 秒後重試連線。
 
 ---
 
-# 7. Kiến trúc chương trình
+# 7. 程式架構
 
-| Tệp | Việc của nó |
+| 檔案 | 負責的事 |
 |---|---|
-| `esp32/main.py` | đo, rót nước, gửi MQTT, nhận lệnh (hàm: `measure_distance`, `pour`, `send_data`, `on_command`...) |
-| `src/sensor_data.py` | kiểm tra tin nhắn, cảnh báo, thống kê, **đệ quy** `flatten` |
-| `src/storage.py` | ghi/đọc csv, ghi json, bắt lỗi file |
-| `src/mqtt_link.py` | MQTT phía máy tính, **đệ quy** `connect_with_retry` |
-| `src/main.py` | menu: nghe và lưu / thống kê / gửi lệnh |
+| `esp32/main.py` | 量測、倒水、傳送 MQTT、接收指令（函式：`measure_distance`、`pour`、`send_data`、`on_command`⋯） |
+| `src/sensor_data.py` | 檢查訊息、警示、統計、**遞迴** `flatten` |
+| `src/storage.py` | 讀寫 csv、寫 json、捕捉檔案錯誤 |
+| `src/mqtt_link.py` | 電腦端 MQTT、**遞迴** `connect_with_retry` |
+| `src/main.py` | 選單：接收並存檔／統計／傳送指令 |
 
-**Đệ quy 1 – `connect_with_retry`:** nối thất bại thì chờ 1, 2, 4, 8 giây rồi gọi lại chính nó. Dừng khi nối được hoặc hết 5 lượt.
+**遞迴 1 – `connect_with_retry`：** 連線失敗就等 1、2、4、8 秒後再呼叫自己。連上或用完 5 次時停止。
 
-**Đệ quy 2 – `flatten`:** làm phẳng JSON lồng nhau; dừng khi giá trị không phải dict. Hợp với đệ quy vì không biết trước JSON lồng sâu mấy tầng.
+**遞迴 2 – `flatten`：** 把巢狀 JSON 攤平；值不是 dict 時停止。適合遞迴，因為事先不知道 JSON 巢狀幾層。
 
 ---
 
-# 8. Ảnh chụp demo: Node-RED flow và dashboard
+# 8. 展示截圖：Node-RED flow 與儀表板
 
 ![](img/flow.jpg)
 
-*Ảnh chụp ngày 18/12 với phiên bản trước (cùng phần cứng, topic khác). Ảnh của phiên bản cuối sẽ thay thế khi chạy xong.*
+*12/18 的截圖，是前一版（硬體相同、主題不同）。最終版的截圖完成後會替換。*
 
 ---
 
-# 8. Dashboard (tiếp)
+# 8. 儀表板（續）
 
 ![](img/dash1.jpg)
 
-*Đồng hồ khoảng cách và số cốc, đường khoảng cách theo thời gian (ngày 18/12, phiên bản trước).*
+*距離與杯數儀表、距離隨時間的折線圖（12/18，前一版）。*
 
 ---
 
-# 9. Bảng ca kiểm thử
+# 9. 測試案例表
 
-| Số | Loại | Tình huống | Kết quả |
+| 編號 | 類型 | 情境 | 結果 |
 |---|---|---|---|
-| A1–A6 | tự động | tin hỏng, cảm biến `null`, ngưỡng, thống kê, đệ quy, csv | 6/6 đạt ✅ |
-| B1–B6 | máy chủ thật | topic sai bị chặn; topic đúng QoS 0/1 nhận được; retain; LWT `offline` | 6/6 đạt ✅ |
-| C1–C3 | dashboard (dữ liệu giả lập) | 4 đồng hồ, trạng thái, 3 nút lệnh | 3/3 đạt ✅ |
-| D1–D7 | logic ESP32, phần cứng giả | broker hỏng, DHT lỗi, cốc bị lấy đi, mất kết nối; rơ-le luôn tắt | 13/13 đạt ✅ |
-| E1–E7 | **bo mạch thật** | đặt cốc, lấy cốc giữa chừng, rút DHT, tắt Wi-Fi, nút Mute, rút nguồn, rót có nước | **chưa chạy** ⏳ |
+| A1–A6 | 自動 | 損毀訊息、感測器 `null`、門檻、統計、遞迴、csv | 6/6 通過 ✅ |
+| B1–B6 | 真實伺服器 | 錯誤主題被擋；正確主題 QoS 0/1 收得到；retain；LWT `offline` | 6/6 通過 ✅ |
+| C1–C3 | 儀表板（模擬資料） | 4 個儀表、狀態、3 個指令按鈕 | 3/3 通過 ✅ |
+| D1–D7 | ESP32 邏輯（假硬體） | broker 故障、DHT 錯誤、杯子被拿走、斷線；繼電器最後一定關閉 | 13/13 通過 ✅ |
+| E1–E7 | **真實開發板** | 放杯子、中途拿走、拔 DHT、關 Wi-Fi、Mute 按鈕、拔電源、加水倒水 | **尚未執行** ⏳ |
 
-Chi tiết từng ca: `docs/test_cases.md`. Nhóm E sẽ được ghi bằng kết quả thật khi chạy trên bo mạch.
+每個案例的細節：`docs/test_cases.md`。E 組會在真實開發板上執行後記錄真實結果。
 
 ---
 
-# 10. Vấn đề gặp phải và cách giải quyết
+# 10. 遇到的問題與解決方式
 
-| Bẫy đã mắc | Nguyên nhân | Cách giải quyết |
+| 踩到的坑 | 原因 | 解決方式 |
 |---|---|---|
-| ESP32 báo "đã gửi" nhưng dashboard trống | máy chủ lớp **bỏ lặng lẽ** tin nếu topic không bắt đầu bằng tên thiết bị | thử từng kiểu topic và client ID bằng script, đặt lại quy hoạch topic |
-| Cắm sai chân, mạch rất nóng | cắm nhầm vị trí | rút ngay, chụp ảnh mạch từ trên xuống rồi nối lại từng bước |
-| Bo mạch rớt nguồn khi bơm chạy | cáp USB yếu, thiếu dòng | đổi cáp tốt hơn |
-| Còi kêu quá to | còi thụ động chạy ở độ rộng xung lớn | tăng `duty` PWM (`VOLUME`), rút ngắn nốt |
-| LED không sáng đúng màu | cắm ngược chân LED RGB | đổi chiều, nối cực chung về GND |
-| Lần đọc DHT đầu báo lỗi ETIMEDOUT | cảm biến cần thời gian sau khi khởi động | bắt lỗi, gửi `null`, lần sau đọc lại (không làm sập) |
-| Node-RED hiện flow cũ | trình duyệt chưa tải lại; Deploy từ trang cũ sẽ ghi đè | luôn F5 trước khi Deploy |
-| Thông báo lỗi bị lỗi mã hoá | đường dẫn có chữ có dấu | chỉ in tên tệp |
+| ESP32 顯示「已送出」但儀表板沒資料 | 課程伺服器會**默默丟棄**主題不是以裝置名稱開頭的訊息 | 用程式逐一測試各種主題與 client ID，重新規劃主題 |
+| 腳位插錯，電路很燙 | 插到錯誤位置 | 立刻拔掉，從上方拍照後再逐步重接 |
+| 水泵啟動時開發板斷電 | USB 線太差、電流不足 | 換較好的 USB 線 |
+| 蜂鳴器太大聲 | 被動式蜂鳴器以大工作比驅動 | 調整 PWM 工作比（`VOLUME`）並縮短音符 |
+| LED 顏色不對 | RGB LED 腳位插反 | 調整方向，共陰極接 GND |
+| DHT 第一次讀取出現 ETIMEDOUT | 感測器剛啟動需要時間 | 捕捉錯誤、送出 `null`、下次再讀（不會當機） |
+| Node-RED 顯示舊的 flow | 瀏覽器沒有重新整理；從舊頁面 Deploy 會覆蓋 | Deploy 前一律先按 F5 |
+| 開發板換了地點找不到 Wi-Fi | 設定檔的 Wi-Fi 是上次的地點，ESP32 只支援 2.4 GHz | 先用開發板掃描確認名稱，再改設定檔 |
 
 ---
 
-# 11. Kết luận và hướng phát triển
+# 11. 結論與未來工作
 
-- Làm được một chuỗi hoàn chỉnh: **đo → gửi → nhận → hiển thị → điều khiển ngược**, có xử lý sự cố ở từng khâu.
-- Điều học được: một hệ thống chạy thật khó ở chỗ **xử lý khi có điều bất thường** (mất mạng, cảm biến hỏng, luật máy chủ), không chỉ ở chỗ nối dây.
-- Hướng phát triển: rót theo mực nước thật, báo hết nước, thống kê theo ngày, thêm cầu chia áp cho chân Echo của HC-SR04, vỏ hộp 3D.
+- 完成一條完整的流程：**量測 → 傳送 → 接收 → 顯示 → 反向控制**，每個環節都有故障處理。
+- 學到的事：真正能運作的系統，難的是**異常時怎麼處理**（斷網、感測器壞掉、伺服器規則），不只是接線。
+- 未來工作：依實際水位倒水、缺水警示、依日期的統計、為 HC-SR04 的 Echo 腳加分壓電路、3D 列印外殼。
 
 ---
 
-# 12. Tài liệu tham khảo và khai báo việc sử dụng AI
+# 12. 參考資料與 AI 使用聲明
 
-**Tài liệu tham khảo:** slide các tuần của môn học (MQTT, Node-RED Dashboard 2.0); tài liệu `umqtt.simple` (MicroPython), `paho-mqtt` 2.x, `uv`.
+**參考資料：** 課程各週投影片（MQTT、Node-RED Dashboard 2.0）；`umqtt.simple`（MicroPython）、`paho-mqtt` 2.x、`uv` 文件。
 
-**Khai báo sử dụng AI – công cụ: Claude (Anthropic), trong Claude Code.**
+**AI 使用聲明－工具：Claude（Anthropic），在 Claude Code 中使用。**
 
-- **Dùng cho:** dựng bản nháp `esp32/main.py`, `src/*.py`, kiểm thử bằng `assert`, sửa flow Node-RED, tài liệu và hình vẽ; viết và chạy các đoạn thử để tìm ra luật của máy chủ.
-- **Không dùng cho:** lắp mạch, nối dây, bật bơm, quay video và thuyết minh (làm tay và bằng giọng của chính mình).
-- **Bản thân đã làm và kiểm chứng:** tự lắp và sửa lỗi phần cứng, chạy thử các phiên bản trước trên bo mạch thật. **[SV điền: những chỗ đã đọc, sửa, đổi so với bản nháp của AI; các ca nhóm E đã tự chạy]**
-- Chi tiết: `docs/ai_declaration.md`.
+- **用於：** 產生 `esp32/main.py`、`src/*.py` 的草稿、`assert` 測試、修改 Node-RED flow、文件與示意圖；撰寫並執行小程式找出伺服器的規則。
+- **不用於：** 組裝電路、接線、啟動水泵、錄影與口頭說明（由本人動手，以自己的聲音完成）。
+- **我自己做並驗證：** 自己組裝並排除硬體問題、在真實開發板上執行前一版。**【學生填寫：我讀過、修改、調整了 AI 草稿的哪些地方；E 組哪些案例是我自己跑的】**
+- 詳細內容：`docs/ai_declaration.md`。

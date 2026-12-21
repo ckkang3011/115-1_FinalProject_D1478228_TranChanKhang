@@ -1,65 +1,69 @@
-# Bảng ca kiểm thử
+# 測試案例表
 
-Quy ước: **Loại** cho biết kiểm thử chạy ở đâu. Chỉ ca loại "bo mạch thật" mới chứng minh thiết bị chạy.
-Cột "Kết quả thực tế" chỉ ghi những gì đã chạy thật; ca chưa chạy ghi "chưa chạy".
+說明：「類型」欄表示測試在哪裡執行。只有「真實開發板」類型的案例才能證明機器真的能運作。
+「實際結果」欄只寫實際跑過的結果；還沒跑的案例寫「尚未執行」。
 
-## A. Kiểm thử tự động trên máy tính (`uv run src/test_logic.py`, 6 ca)
+## A. 電腦端自動測試（`uv run src/test_logic.py`，6 項）
 
-| Số | Loại | Đầu vào / tình huống | Kết quả mong đợi | Kết quả thực tế | Đánh giá |
+| 編號 | 類型 | 輸入／情境 | 預期結果 | 實際結果 | 判定 |
 |---|---|---|---|---|---|
-| A1 | tự động | tin nhắn hỏng, thiếu khoá, không phải dict, `None` | `parse_message` trả `None` | giống nhau | ✅ |
-| A2 | tự động | cảm biến DHT gửi `null` | bản ghi có `temp=None`; có cảnh báo "DHT sensor read failed" | giống nhau | ✅ |
-| A3 | tự động | nhiệt độ 40 °C, độ ẩm 90 % | cảnh báo nóng và ẩm; giá trị bình thường thì không cảnh báo | giống nhau | ✅ |
-| A4 | tự động | danh sách rỗng / có `None` | `average` trả `None`; `summarize` bỏ qua `None` | giống nhau | ✅ |
-| A5 | tự động | dict lồng nhau | `flatten` (đệ quy) cho `{"a_b": 1}` | giống nhau | ✅ |
-| A6 | tự động | ghi rồi đọc csv; tệp không tồn tại; thư mục không tồn tại | đọc đúng; trả danh sách rỗng; không sập | giống nhau | ✅ |
+| A1 | 自動 | 損毀的訊息、缺少欄位、不是 dict、`None` | `parse_message` 回傳 `None` | 相同 | ✅ |
+| A2 | 自動 | DHT 感測器送來 `null` | 紀錄中 `temp=None`；出現「DHT sensor read failed」警示 | 相同 | ✅ |
+| A3 | 自動 | 溫度 40 °C、濕度 90 % | 產生過熱與過濕警示；數值正常時沒有警示 | 相同 | ✅ |
+| A4 | 自動 | 空清單／含 `None` 的清單 | `average` 回傳 `None`；`summarize` 略過 `None` | 相同 | ✅ |
+| A5 | 自動 | 巢狀 dict | `flatten`（遞迴）得到 `{"a_b": 1}` | 相同 | ✅ |
+| A6 | 自動 | 寫入再讀取 csv；檔案不存在；資料夾不存在 | 讀取正確；回傳空清單；不當機 | 相同 | ✅ |
 
-Các giá trị trong nhóm này là số gõ tay để thử hàm, không phải số đo từ thiết bị.
+此組的數值是手動輸入用來測試函式，不是裝置的實際量測值。
 
-## B. Kiểm thử với máy chủ MQTT thật (chạy từ máy tính ngày 21/12, không dùng bo mạch)
+## B. 與真實 MQTT 伺服器的測試（2026-12-21 從電腦執行，未使用開發板）
 
-| Số | Loại | Tình huống | Kết quả mong đợi | Kết quả thực tế | Đánh giá |
+| 編號 | 類型 | 情境 | 預期結果 | 實際結果 | 判定 |
 |---|---|---|---|---|---|
-| B1 | máy chủ thật | gửi vào topic `D1478228/aita/water/...` (sai dạng) | bị chặn | không nhận lại được tin nào | ✅ (hiểu luật) |
-| B2 | máy chủ thật | gửi vào `D1478228/aita/esp32/...`, QoS 0 và QoS 1 | nhận lại được | nhận lại được cả hai | ✅ |
-| B3 | máy chủ thật | client ID `D1478228-pc` gửi vào topic bắt đầu bằng `D1478228/` | bị chặn | không nhận lại được | ✅ (hiểu luật) |
-| B4 | máy chủ thật | client ID `D1478228-pc` / `D1478228-nr` gửi vào topic bắt đầu bằng chính tên đó | nhận lại được | nhận lại được cả hai | ✅ |
-| B5 | máy chủ thật | tin `online` có retain, người nghe vào sau | vẫn nhận được `online` (cờ retain) | nhận được | ✅ |
-| B6 | máy chủ thật | cắt kết nối đột ngột, thiết bị có di chúc (LWT) | máy chủ tự gửi `offline` | nhận được `offline` | ✅ |
+| B1 | 真實伺服器 | 發佈到 `D1478228/aita/water/...`（格式錯誤） | 被擋下 | 收不到任何訊息 | ✅（確認規則） |
+| B2 | 真實伺服器 | 發佈到 `D1478228/aita/esp32/...`，QoS 0 與 QoS 1 | 能收回 | 兩種都收得到 | ✅ |
+| B3 | 真實伺服器 | client ID `D1478228-pc` 發佈到以 `D1478228/` 開頭的主題 | 被擋下 | 收不到 | ✅（確認規則） |
+| B4 | 真實伺服器 | client ID `D1478228-pc`／`D1478228-nr` 發佈到以自己名稱開頭的主題 | 能收回 | 兩者都收得到 | ✅ |
+| B5 | 真實伺服器 | 帶 retain 的 `online`，晚加入的訂閱者 | 仍能收到 `online`（retain 旗標） | 收到 | ✅ |
+| B6 | 真實伺服器 | 突然切斷連線，裝置設有遺囑訊息（LWT） | 伺服器自動發送 `offline` | 收到 `offline` | ✅ |
 
-## C. Dashboard Node-RED (bản Node-RED riêng của mình, dữ liệu giả lập bằng ô inject, không có máy chủ)
+## C. Node-RED 儀表板（我自己的 Node-RED 副本，用 inject 節點模擬資料，沒有連伺服器）
 
-| Số | Loại | Tình huống | Kết quả mong đợi | Kết quả thực tế | Đánh giá |
+| 編號 | 類型 | 情境 | 預期結果 | 實際結果 | 判定 |
 |---|---|---|---|---|---|
-| C1 | mô phỏng | đưa vào JSON: distance 12,3; cups 3; temp 26; hum 61 | 4 đồng hồ hiện đúng 4 số | hiện 12.3, 3, 26, 61 | ✅ |
-| C2 | mô phỏng | tin `online` ở topic status | ô "Device" hiện `online` | hiện `online` | ✅ |
-| C3 | mô phỏng | bấm 3 nút Mute, Unmute, LED test | ra lệnh `mute`, `unmute`, `led_test` | đúng 3 lệnh, không lỗi | ✅ |
+| C1 | 模擬 | 輸入 JSON：distance 12.3、cups 3、temp 26、hum 61 | 4 個儀表顯示正確數值 | 顯示 12.3、3、26、61 | ✅ |
+| C2 | 模擬 | status 主題收到 `online` | 「Device」欄位顯示 `online` | 顯示 `online` | ✅ |
+| C3 | 模擬 | 按下 Mute、Unmute、LED test 三個按鈕 | 送出 `mute`、`unmute`、`led_test` | 三個指令正確、沒有錯誤 | ✅ |
 
-## D. Logic của `esp32/main.py` với phần cứng giả (`uv run src/test_esp32_logic.py`, 13 ca)
+## D. `esp32/main.py` 邏輯測試（假硬體，`uv run src/test_esp32_logic.py`，13 項檢查）
 
-| Số | Loại | Tình huống | Kết quả mong đợi | Kết quả thực tế | Đánh giá |
+| 編號 | 類型 | 情境 | 預期結果 | 實際結果 | 判定 |
 |---|---|---|---|---|---|
-| D1 | mô phỏng | broker không kết nối được | không sập, `client` là `None` | giống nhau | ✅ |
-| D2 | mô phỏng | kết nối thành công | subscribe 2 topic lệnh; LWT `offline` retain QoS 1; gửi `online` retain | giống nhau | ✅ |
-| D3 | mô phỏng | DHT lỗi | JSON đủ 6 khoá, `temp` là `null` | giống nhau | ✅ |
-| D4 | mô phỏng | lệnh `mute`, `unmute`, lệnh lạ | đổi cờ im lặng; lệnh lạ không làm bơm chạy | giống nhau | ✅ |
-| D5 | mô phỏng | cốc bị lấy đi lúc đang rót | dừng sớm, không tính cốc, rơ-le cuối cùng ở trạng thái TẮT | giống nhau | ✅ |
-| D6 | mô phỏng | rót xong bình thường | `cups` +1, rơ-le cuối cùng TẮT | giống nhau | ✅ |
-| D7 | mô phỏng | mất kết nối khi đang gửi | không sập, `client` là `None` | giống nhau | ✅ |
+| D1 | 模擬 | 連不上 broker | 不當機，`client` 為 `None` | 相同 | ✅ |
+| D2 | 模擬 | 連線成功 | 訂閱 2 個指令主題；LWT `offline`（retain、QoS 1）；送出 `online`（retain） | 相同 | ✅ |
+| D3 | 模擬 | DHT 讀取失敗 | JSON 仍有 6 個欄位，`temp` 為 `null` | 相同 | ✅ |
+| D4 | 模擬 | 指令 `mute`、`unmute`、未知指令 | 切換靜音旗標；未知指令不會讓水泵啟動 | 相同 | ✅ |
+| D5 | 模擬 | 倒水途中杯子被拿走 | 提前停止、不計杯數、最後繼電器為關閉 | 相同 | ✅ |
+| D6 | 模擬 | 正常倒水完成 | `cups` 加 1，最後繼電器為關閉 | 相同 | ✅ |
+| D7 | 模擬 | 傳送時連線中斷 | 不當機，`client` 為 `None` | 相同 | ✅ |
 
-## E. Thiết bị thật (sinh viên chạy và ghi kết quả; AI không điền thay)
+## E. 真實裝置（由學生執行並記錄結果；AI 不代填）
 
-| Số | Loại | Đầu vào / tình huống | Kết quả mong đợi | Kết quả thực tế | Đánh giá |
+2026-12-21 已在真實開發板上確認的事（水泵 COM 線已拔掉）：新版 `main.py` 與 `wifi_config.py` 已寫入開發板，
+重新啟動後程式會執行、超音波感測器可量測（無杯子時約 19.8 cm）；DHT11 第一次讀取回報 `ETIMEDOUT`，程式捕捉後繼續執行。
+當時開發板所在位置找不到先前設定的 Wi-Fi 名稱，因此尚未連上 MQTT。
+
+| 編號 | 類型 | 輸入／情境 | 預期結果 | 實際結果 | 判定 |
 |---|---|---|---|---|---|
-| E1 | bo mạch thật | đặt cốc dưới cảm biến | LED xanh dương, rơ-le kêu "tách" 3 giây, dashboard `pouring` rồi `done`, số cốc tăng 1 | chưa chạy | ⏳ |
-| E2 | bo mạch thật | lấy cốc đi giữa chừng | dừng ngay, LED đỏ, `cup removed`, không tăng số cốc | chưa chạy | ⏳ |
-| E3 | bo mạch thật | rút cảm biến DHT | in "DHT error", dữ liệu `temp`/`hum` là `null`, máy vẫn rót nước | chưa chạy | ⏳ |
-| E4 | bo mạch thật | tắt điểm phát sóng Wi-Fi rồi bật lại | máy vẫn rót khi mất Wi-Fi; tự gửi lại khi có Wi-Fi | chưa chạy | ⏳ |
-| E5 | bo mạch thật | bấm nút Mute trên dashboard rồi để máy rót | còi im lặng; Unmute thì còi kêu lại | chưa chạy | ⏳ |
-| E6 | bo mạch thật | rút nguồn ESP32 | dashboard hiện `offline` (LWT) | chưa chạy | ⏳ |
-| E7 | bo mạch thật | rót có nước (có người giám sát) | nước chảy khoảng 3 giây rồi dừng | chưa chạy | ⏳ |
+| E1 | 真實開發板 | 把杯子放在感測器下方 | 藍色 LED、繼電器「喀」一聲持續 3 秒、儀表板 `pouring` 再 `done`、杯數加 1 | 尚未執行 | ⏳ |
+| E2 | 真實開發板 | 倒水途中拿走杯子 | 立刻停止、紅色 LED、`cup removed`、杯數不增加 | 尚未執行 | ⏳ |
+| E3 | 真實開發板 | 拔掉 DHT 感測器 | 印出「DHT error」，`temp`／`hum` 為 `null`，機器仍可倒水 | 尚未執行 | ⏳ |
+| E4 | 真實開發板 | 關閉 Wi-Fi 熱點再打開 | 斷線時仍可倒水；恢復後自動重新傳送 | 尚未執行 | ⏳ |
+| E5 | 真實開發板 | 在儀表板按 Mute 再讓機器倒水 | 蜂鳴器靜音；按 Unmute 後蜂鳴器恢復 | 尚未執行 | ⏳ |
+| E6 | 真實開發板 | 拔掉 ESP32 電源 | 儀表板顯示 `offline`（LWT） | 尚未執行 | ⏳ |
+| E7 | 真實開發板 | 有水倒水（有人在旁監看） | 水流約 3 秒後停止 | 尚未執行 | ⏳ |
 
-## Lịch sử: phiên bản trước của đồ án trên bo mạch thật
+## 歷史紀錄：前一版專案在真實開發板上的結果
 
-Đây là kết quả thật của phiên bản tiền thân (cùng phần cứng, topic và code khác) trong bài Node-RED ngày 18/12; **không thay cho nhóm E**:
-ESP32 gửi dữ liệu lên máy chủ của lớp, Node-RED nhận và dashboard hiện distance, cups, temperature, humidity (có ảnh chụp màn hình).
+這是前一版（硬體相同，主題與程式不同）在 12/18 Node-RED 作業中的真實結果，**不能取代 E 組**：
+ESP32 把資料送到課程伺服器，Node-RED 收到後儀表板顯示 distance、cups、temperature、humidity（有螢幕截圖）。

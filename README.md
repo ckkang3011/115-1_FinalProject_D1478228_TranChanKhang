@@ -1,102 +1,103 @@
-# Máy rót nước thông minh không chạm (ESP32 + MQTT + Node-RED)
+# 免觸碰智慧倒水機（ESP32 + MQTT + Node-RED）
 
-**Sinh viên:** D1478228 – Trần Chấn Khang (陳振康) · Trường Đại học Phùng Giáp · Môn Lập trình Cơ bản (I) 115-1, giảng viên 周永振
+**學生：** D1478228　陳振康（Tran Chan Khang）　逢甲大學　基礎程式設計(一) 115-1　授課老師：周永振
 
-Đặt cốc dưới cảm biến siêu âm, máy tự bơm nước vài giây rồi dừng, không cần chạm tay vào nút nào.
-ESP32 gửi số cốc, nhiệt độ, độ ẩm lên MQTT; Node-RED hiển thị trên dashboard và gửi lệnh ngược về.
+把杯子放在超音波感測器下方，機器就會自動倒水幾秒後停止，不需要用手碰任何按鈕。
+ESP32 會把杯數、溫度、濕度透過 MQTT 傳出；Node-RED 在儀表板顯示，並可從儀表板把指令傳回機器。
 
-## 1. Tình huống cần giải quyết (user story)
+## 1. 情境與使用者故事（User Story）
 
-> Là một **người dùng máy lọc nước cần giữ tay sạch (tay ướt, tay bẩn hoặc đang bận)**, tôi muốn
-> **đặt cốc xuống là nước tự chảy và tự dừng, đồng thời xem từ xa máy đã rót bao nhiêu cốc và máy còn hoạt động không**,
-> bởi vì **chạm tay vào vòi hoặc nút bấm dùng chung vừa mất vệ sinh vừa dễ làm nước tràn khi quên tắt**.
+> 身為**需要保持雙手乾淨的飲水機使用者（手濕、手髒或雙手正忙）**，我想要
+> **把杯子放下水就自動流出並自動停止，同時能遠端看到已經倒了幾杯、機器是否還在運作**，
+> 因為**碰觸共用的水龍頭或按鈕既不衛生，忘記關閉也容易讓水溢出來**。
 
-(MVP: tự rót khi có cốc, tự dừng khi cốc bị lấy đi, báo trạng thái và số cốc lên dashboard.
-Để lại cho sau: dừng theo mực nước thật, báo hết nước, lịch sử theo ngày. Lý do: cảm biến siêu âm đặt phía trên chỉ thấy miệng cốc, không thấy mực nước.)
+MVP（最小可行產品）：有杯子就自動倒水、杯子被拿走就立刻停止、把狀態與杯數傳到儀表板。
+留待之後：依實際水位停止、缺水警示、依日期的歷史統計。原因：超音波感測器裝在上方，只看得到杯口，看不到水位。
 
-## 2. Cấu trúc thư mục
+## 2. 資料夾結構
 
 ```
-README.md            thuyết minh đồ án (file này)
-slides/              slide PDF + tệp gốc
-video/demo.mp4       video giới thiệu (nộp kèm trong tệp nén)
-src/                 chương trình Python phía máy tính (uv)
-esp32/               chương trình MicroPython trên bo mạch
-node-red/flow.json   flow xuất từ Node-RED
-docs/                bản vẽ tách rời, sơ đồ kiến trúc, quy hoạch topic, bảng đấu nối, giải thích code
+README.md            專案說明（本檔）
+slides/              簡報 PDF 與原始檔
+video/demo.mp4       展示影片（隨壓縮檔一起繳交）
+src/                 電腦端 Python 程式（uv 管理）
+esp32/               燒錄在開發板上的 MicroPython 程式
+node-red/flow.json   從 Node-RED 匯出的 flow
+docs/                爆炸圖、架構圖、主題規劃、接線表、測試案例、AI 使用聲明
 ```
 
-## 3. Danh mục linh kiện (BOM) và bảng đấu nối
+## 3. 材料清單（BOM）與接線表
 
-Xem đầy đủ trong [docs/wiring.md](docs/wiring.md). Tóm tắt:
+完整內容見 [docs/wiring.md](docs/wiring.md)。摘要：
 
-| Linh kiện | Chân ESP32 | Điện áp |
+| 零件 | ESP32 腳位 | 電壓 |
 |---|---|---|
-| HC-SR04 (Trig / Echo) | GPIO18 / GPIO19 | 5 V |
-| DHT11 (DATA) | GPIO4 | 3,3 V |
-| LED RGB đỏ / xanh lá / xanh dương (220 Ω) | GPIO16 / GPIO17 / GPIO5 | 3,3 V |
-| Còi buzzer thụ động | GPIO25 | 3,3 V |
-| Rơ-le (IN) → máy bơm 5 V | GPIO26 | 5 V |
+| HC-SR04（Trig / Echo） | GPIO18 / GPIO19 | 5 V |
+| DHT11（DATA） | GPIO4 | 3.3 V |
+| RGB LED 紅 / 綠 / 藍（各串 220 Ω） | GPIO16 / GPIO17 / GPIO5 | 3.3 V |
+| 被動式蜂鳴器 | GPIO25 | 3.3 V |
+| 繼電器（IN）→ 5 V 水泵 | GPIO26 | 5 V |
 
-## 4. Sơ đồ kiến trúc và bản vẽ tách rời
+## 4. 系統架構圖與爆炸圖
 
-![Hình 4-1 Sơ đồ kiến trúc](docs/architecture.png)
+![圖 4-1 系統與網路架構圖](docs/architecture.png)
 
-![Hình 3-1 Bản vẽ tách rời](docs/exploded_view.png)
+![圖 3-1 爆炸圖](docs/exploded_view.png)
 
-Luồng dữ liệu: **HC-SR04, DHT11 (đo) → ESP32 (gửi) → Wi-Fi → MQTT broker → Node-RED (nhận, hiển thị) → trình duyệt**;
-lệnh đi ngược lại: **nút trên dashboard → broker → ESP32 (hành động)**.
+資料流向：**HC-SR04、DHT11（量測）→ ESP32（傳送）→ Wi-Fi → MQTT broker → Node-RED（接收、顯示）→ 瀏覽器**；
+指令反向：**儀表板按鈕 → broker → ESP32（執行）**。
 
-## 5. Bảng quy hoạch MQTT topic
+## 5. MQTT 主題表
 
-| Topic | Chiều | Payload | QoS | Retain |
+| 主題 | 方向 | Payload | QoS | Retain |
 |---|---|---|---|---|
-| `D1478228/aita/esp32/water/data` | ESP32 → broker | JSON `sid, status, cups, distance, temp, hum` | 0 | Không |
-| `D1478228/aita/esp32/water/status` | ESP32 → broker | `online` / `offline` (LWT) | 1 | Có |
-| `D1478228-nr/aita/esp32/water/cmd` | Node-RED → ESP32 | `mute` / `unmute` / `led_test` | 1 | Không |
-| `D1478228-pc/aita/esp32/water/cmd` | PC → ESP32 | `mute` / `unmute` / `led_test` | 1 | Không |
+| `D1478228/aita/esp32/water/data` | ESP32 → broker | JSON：`sid, status, cups, distance, temp, hum` | 0 | 否 |
+| `D1478228/aita/esp32/water/status` | ESP32 → broker | `online` / `offline`（LWT） | 1 | 是 |
+| `D1478228-nr/aita/esp32/water/cmd` | Node-RED → ESP32 | `mute` / `unmute` / `led_test` | 1 | 否 |
+| `D1478228-pc/aita/esp32/water/cmd` | 電腦 → ESP32 | `mute` / `unmute` / `led_test` | 1 | 否 |
 
-Lý do chọn QoS/retain, cách xử lý mất kết nối và luật của máy chủ (topic phải bắt đầu bằng tên thiết bị): xem [docs/topics.md](docs/topics.md).
+選擇 QoS／retain 的理由、斷線時的行為，以及伺服器規則（主題必須以裝置名稱開頭），見 [docs/topics.md](docs/topics.md)。
 
-## 6. Cài đặt và chạy
+## 6. 安裝與執行步驟
 
-Cần: [uv](https://docs.astral.sh/uv/), Thonny (nạp code cho ESP32), Node-RED có cài `@flowfuse/node-red-dashboard`.
+需要：[uv](https://docs.astral.sh/uv/)、Thonny（燒錄 ESP32）、已安裝 `@flowfuse/node-red-dashboard` 的 Node-RED。
 
-**A. Chương trình máy tính**
+**A. 電腦端程式**
 
 ```powershell
 uv sync
-copy src\pc_config.example.py src\pc_config.py     # rồi mở pc_config.py điền tài khoản MQTT thật
-uv run src/test_logic.py                           # kiểm thử tự động (không cần phần cứng)
-uv run src/test_esp32_logic.py                     # kiểm thử logic ESP32 bằng phần cứng giả
-uv run src/main.py                                 # menu: 1 nghe và lưu, 2 thống kê, 3 gửi lệnh
+copy src\pc_config.example.py src\pc_config.py     # 再打開 pc_config.py 填入 MQTT 帳號密碼
+uv run src/test_logic.py                           # 自動測試（不需要硬體）
+uv run src/test_esp32_logic.py                     # 用假硬體測試 ESP32 程式的邏輯
+uv run src/main.py                                 # 選單：1 接收並存檔、2 統計、3 傳送指令
 ```
 
-**B. ESP32** (giữ nguyên phần cứng như bảng đấu nối)
+**B. ESP32**（硬體與接線維持不變）
 
-1. Trong Thonny: sao chép `esp32/wifi_config.example.py` thành `wifi_config.py`, điền Wi-Fi và tài khoản MQTT, lưu vào bo mạch.
-2. Lưu `esp32/main.py` vào bo mạch (Save as → MicroPython device → `main.py`).
-3. Bấm nút EN để khởi động lại; chương trình tự chạy. Màu LED: tím = khởi động, xanh lá = chờ cốc, xanh dương = đang rót, đỏ = cốc bị lấy đi.
+1. 在 Thonny 中把 `esp32/wifi_config.example.py` 複製成 `wifi_config.py`，填入 Wi-Fi 與 MQTT 帳號密碼，存到開發板上。
+2. 把 `esp32/main.py` 存到開發板（Save as → MicroPython device → `main.py`）。
+3. 按 EN 鍵重新啟動，程式會自動執行。LED 顏色：紫色＝啟動中、綠色＝等待杯子、藍色＝倒水中、紅色＝杯子被拿走。
 
 **C. Node-RED**
 
-1. Menu → Import → chọn `node-red/flow.json` → Import.
-2. Bấm đúp ô MQTT-in → cây bút cạnh server `clearsky_8883` → thẻ Security → nhập Username và Password của lớp → Update → Deploy.
-3. Mở dashboard: `http://127.0.0.1:1880/dashboard/data`.
+1. 選單 → Import → 選擇 `node-red/flow.json` → Import。
+2. 雙擊 MQTT-in 節點 → 點 server `clearsky_8883` 旁的鉛筆 → Security 分頁 → 輸入課程提供的 Username 與 Password → Update → Deploy。
+3. 開啟儀表板：`http://127.0.0.1:1880/dashboard/data`。
 
-## 7. Vấn đề còn tồn tại và hướng phát triển
+## 7. 尚待改善之處與未來工作
 
-- **Rót theo thời gian, chưa theo mực nước.** Cảm biến siêu âm đặt phía trên chỉ thấy miệng cốc, nên mỗi cốc rót đúng 3 giây (`POUR_SECONDS`). Hướng phát triển: cảm biến mực nước hoặc cân.
-- **Chân Echo của HC-SR04 phát tín hiệu khoảng 5 V nhưng chân GPIO của ESP32 là 3,3 V.** Mạch hiện tại vẫn đọc ổn định; cách an toàn hơn là thêm cầu chia áp. Phần cứng được giữ nguyên theo yêu cầu.
-- **Máy bơm chưa được thử với nước đầy đủ** trong phiên làm việc này; việc này phải có người giám sát (xem phần kiểm thử).
-- Lệnh bấm lúc ESP32 offline bị mất (phiên sạch); dashboard hiện `offline` để người dùng biết.
-- Dữ liệu dài hạn mới chỉ có thống kê đơn giản (trung bình, lớn nhất, nhỏ nhất) từ `data/log.csv`, chưa vẽ biểu đồ theo ngày.
+- **倒水依時間而非水位。** 超音波感測器裝在上方，只看得到杯口，因此每杯固定倒 3 秒（`POUR_SECONDS`）。
+  未來可加入水位感測器或電子秤。
+- **HC-SR04 的 Echo 腳輸出約 5 V，但 ESP32 的 GPIO 是 3.3 V。** 目前電路讀值穩定；
+  較安全的做法是加一個分壓電路。依需求，硬體維持不變。
+- **水泵尚未實際加水測試**（此項測試必須有人在旁監看，見測試案例文件）。
+- ESP32 離線時按下的指令會遺失（乾淨工作階段）；儀表板會顯示 `offline` 讓使用者知道。
+- 長期資料目前只有簡單統計（平均、最大、最小）來自 `data/log.csv`，尚未畫出依日期的圖表。
 
-## 8. Tài liệu tham khảo và khai báo việc sử dụng AI
+## 8. 參考資料與 AI 使用聲明
 
-Tài liệu tham khảo: slide các tuần của môn học (MQTT, Node-RED Dashboard 2.0); tài liệu `umqtt.simple` của MicroPython; tài liệu `paho-mqtt` 2.x; tài liệu `uv`.
+參考資料：課程各週投影片（MQTT、Node-RED Dashboard 2.0）；MicroPython `umqtt.simple` 文件；`paho-mqtt` 2.x 文件；`uv` 文件。
 
-**Khai báo sử dụng AI:** xem [docs/ai_declaration.md](docs/ai_declaration.md) (nội dung giống trang slide cuối cùng).
+**AI 使用聲明：** 見 [docs/ai_declaration.md](docs/ai_declaration.md)（內容與簡報最後一頁相同）。
 
-Bảng ca kiểm thử và kết quả: [docs/test_cases.md](docs/test_cases.md). Giải thích từng phần code để trình bày: [docs/giai_thich_code_vi.md](docs/giai_thich_code_vi.md).
-Bảng kiểm tra tiêu chí của đề: [docs/checklist.md](docs/checklist.md).
+測試案例與結果：[docs/test_cases.md](docs/test_cases.md)。

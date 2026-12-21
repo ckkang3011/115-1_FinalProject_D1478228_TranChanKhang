@@ -22,7 +22,7 @@ EDGE_PATHS = [
 CSS = """
 @page { size: 1280px 720px; margin: 0; }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: Arial, "Microsoft JhengHei", sans-serif; color: #000; font-size: 20px; }
+body { margin: 0; font-family: "Microsoft JhengHei", Arial, sans-serif; color: #000; font-size: 20px; }
 section { width: 1280px; height: 720px; padding: 34px 56px; page-break-after: always; overflow: hidden; position: relative; }
 section:last-child { page-break-after: auto; }
 h1 { font-size: 34px; margin: 0 0 16px 0; border-bottom: 2px solid #000; padding-bottom: 8px; }

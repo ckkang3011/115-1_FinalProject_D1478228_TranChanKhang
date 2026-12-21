@@ -1,37 +1,36 @@
-# Khai báo việc sử dụng AI
+# AI 使用聲明
 
-Công cụ AI đã dùng: **Claude** (Anthropic), chạy trong ứng dụng Claude Code trên máy tính của sinh viên.
-Quy định của môn học cho phép dùng AI để tra cứu, gỡ lỗi và dựng bản nháp, với điều kiện khai báo cụ thể.
+使用的 AI 工具：**Claude**（Anthropic），在學生自己電腦上的 Claude Code 中使用。
+依課程規定，可以使用 AI 來查資料、除錯與產生草稿，但必須具體聲明。
 
-## AI đã làm gì
+## AI 做了什麼
 
-| Phần | AI đã dùng cho việc gì |
+| 項目 | AI 用在哪裡 |
 |---|---|
-| `esp32/main.py` | Dựng bản nháp: tách chương trình rót nước đã chạy ở các bài trước thành các hàm có docstring, thêm subscribe lệnh, di chúc LWT, tin retain, xử lý khi mất Wi-Fi/broker |
-| `src/*.py` | Dựng bản nháp các mô-đun `sensor_data`, `storage`, `mqtt_link`, `main` (menu), và các bài kiểm thử bằng `assert` |
-| `node-red/flow.json` | Sửa flow đang chạy: đổi topic, thêm ô trạng thái online/offline và 3 nút lệnh |
-| Gỡ lỗi kết nối | Viết và chạy các đoạn thử để tìm ra luật của máy chủ lớp: topic phải bắt đầu bằng tên thiết bị đang gửi (xem `docs/topics.md`) |
-| `docs/`, `README.md`, slide | Dựng bản nháp tài liệu, hai hình vẽ (SVG), bảng kiểm tra tiêu chí |
-| Giải thích code | Viết `docs/giai_thich_code_vi.md` để sinh viên học và tự trình bày |
+| `esp32/main.py` | 產生草稿：把先前作業中已能運作的倒水程式拆成有 docstring 的函式，並加入訂閱指令、遺囑訊息（LWT）、retain 訊息，以及 Wi-Fi／broker 斷線時的處理 |
+| `src/*.py` | 產生草稿：`sensor_data`、`storage`、`mqtt_link`、`main`（選單），以及用 `assert` 寫的測試 |
+| `node-red/flow.json` | 修改原本能運作的 flow：更換主題、加入 online/offline 狀態顯示與 3 個指令按鈕 |
+| 連線除錯 | 撰寫並執行小程式，找出課程伺服器的規則：主題必須以發送者的裝置名稱開頭（見 `docs/topics.md`） |
+| `docs/`、`README.md`、簡報 | 產生文件草稿、兩張示意圖（SVG）、需求檢查表 |
 
-## AI KHÔNG làm
+## AI 沒有做的事
 
-- Lắp mạch, nối dây, bật nguồn, thử bơm nước: do sinh viên tự làm, AI không điều khiển phần cứng.
-- Quay video và thuyết minh: do sinh viên tự làm bằng giọng của mình.
-- Không tạo kết quả kiểm thử giả: các ca chưa chạy trên bo mạch thật được ghi rõ là "chưa chạy" trong `docs/test_cases.md`.
-- Mật khẩu Wi-Fi và tài khoản MQTT không có trong kho GitHub; chỉ có tệp mẫu `*.example.py`.
+- 組裝電路、接線、通電、水泵加水測試：由學生本人完成，AI 不會操作硬體。
+- 錄製影片與口頭說明：由學生本人以自己的聲音完成。
+- 不製造假的測試結果：尚未在真實開發板上執行的案例，在 `docs/test_cases.md` 中明確標示為「尚未執行」。
+- Wi-Fi 密碼與 MQTT 帳號密碼不在 GitHub 儲存庫中，只有範本檔 `*.example.py`。
 
-## Sinh viên đã sửa và kiểm chứng những gì
+## 學生自己修改與驗證了什麼
 
-Đã làm thật trong các buổi trước (với các phiên bản code tiền thân của đồ án này):
+先前已實際完成（針對本專案前一版程式，硬體相同）：
 
-- Tự lắp toàn bộ mạch, xử lý các sự cố phần cứng (cắm nhầm chân làm mạch nóng, cáp USB yếu làm bo mạch bị rớt nguồn khi bơm chạy, đổi dây).
-- Chạy thử trên bo mạch thật: ESP32 gửi dữ liệu lên MQTT và Node-RED hiển thị trên dashboard (có ảnh chụp).
+- 自己組裝全部電路，並處理硬體問題（腳位插錯導致電路發燙、USB 線太差使水泵啟動時開發板斷電、改接線）。
+- 在真實開發板上執行：ESP32 把資料送到 MQTT，Node-RED 儀表板顯示（有螢幕截圖）。
 
-Cần sinh viên điền trước khi nộp (sau khi tự đọc hiểu code và chạy thử bản mới trên bo mạch):
+繳交前由學生填寫（在自己讀懂程式並在開發板上執行新版之後）：
 
-- [ ] Những dòng/chỗ sinh viên đã đọc kỹ, sửa hoặc đổi so với bản nháp của AI: ........................
-- [ ] Những ca kiểm thử sinh viên đã tự chạy trên bo mạch thật (ghi vào `docs/test_cases.md`): ........................
-- [ ] Sinh viên có thể giải thích từng dòng code khi nghiệm thu: ☐ có
+- [ ] 我讀過、修改或調整了 AI 草稿的哪些地方：........................
+- [ ] 我自己在真實開發板上執行過的測試案例（記錄在 `docs/test_cases.md`）：........................
+- [ ] 我能逐行說明程式內容：☐ 是
 
-Lưu ý: không dùng AI để viết phần tự bạch trong video; giọng nói trong video là giọng của sinh viên.
+注意：影片中的口頭說明不使用 AI 撰寫或配音，是學生自己的聲音。

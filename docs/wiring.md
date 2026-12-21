@@ -1,50 +1,51 @@
-# Danh mục linh kiện (BOM) và bảng đấu nối
+# 材料清單（BOM）與接線表
 
-Phần cứng giữ nguyên như đã lắp và đã dùng ở các bài trước. Bảng dưới ghi lại đúng cách nối hiện tại.
+硬體維持先前已組裝、已在前幾次作業使用的狀態。下表記錄目前實際的接法。
 
-## Danh mục linh kiện
+## 材料清單
 
-| # | Linh kiện | Số lượng | Ghi chú |
+| # | 零件 | 數量 | 備註 |
 |---|---|---|---|
-| 1 | Bo mạch ESP32 (CH340, cổng USB-C hoặc micro-USB) | 1 | chạy MicroPython 1.29 |
-| 2 | Cảm biến siêu âm HC-SR04 | 1 | cảm biến 1: phát hiện cốc |
-| 3 | Cảm biến nhiệt độ, độ ẩm DHT11 (module màu xanh) | 1 | cảm biến 2 |
-| 4 | LED RGB cực âm chung | 1 | báo trạng thái |
-| 5 | Điện trở 220 Ω | 3 | mỗi chân màu một điện trở |
-| 6 | Còi buzzer thụ động | 1 | báo âm thanh |
-| 7 | Module rơ-le 1 kênh (kích mức cao) | 1 | đóng ngắt nguồn máy bơm |
-| 8 | Máy bơm nước chìm 5 V | 1 | cơ cấu chấp hành chính |
-| 9 | Breadboard | 1 | |
-| 10 | Dây nối (đực-đực, cái-đực) | nhiều | |
-| 11 | Cáp USB cấp nguồn và nạp code | 1 | cấp 5 V từ máy tính |
-| 12 | Hộp nhựa trong | 1 | cố định cảm biến siêu âm phía trên chỗ đặt cốc |
+| 1 | ESP32 開發板（CH340，USB 連接埠） | 1 | 執行 MicroPython 1.29 |
+| 2 | HC-SR04 超音波感測器 | 1 | 感測器 1：偵測杯子 |
+| 3 | DHT11 溫濕度感測器（藍色模組） | 1 | 感測器 2 |
+| 4 | RGB LED（共陰極） | 1 | 狀態指示 |
+| 5 | 220 Ω 電阻 | 3 | 每個顏色腳各一個 |
+| 6 | 被動式蜂鳴器 | 1 | 聲音提示 |
+| 7 | 單路繼電器模組（高電位觸發） | 1 | 控制水泵電源的通斷 |
+| 8 | 5 V 沉水式水泵 | 1 | 主要執行元件 |
+| 9 | 麵包板 | 1 | |
+| 10 | 杜邦線（公對公、母對公） | 數條 | |
+| 11 | USB 線（供電與燒錄程式） | 1 | 由電腦供應 5 V |
+| 12 | 透明塑膠盒 | 1 | 將超音波感測器固定在放杯位置上方 |
 
-## Bảng đấu nối
+## 接線表
 
-| Linh kiện | Chân linh kiện | Chân ESP32 | Điện áp | Ghi chú |
+| 零件 | 零件腳位 | ESP32 腳位 | 電壓 | 備註 |
 |---|---|---|---|---|
-| HC-SR04 | VCC | 5V (thanh nguồn 5 V) | 5 V | |
-| HC-SR04 | Trig | GPIO18 | 3,3 V (tín hiệu) | |
-| HC-SR04 | Echo | GPIO19 | tín hiệu ~5 V | xem mục "vấn đề còn tồn tại" trong README |
+| HC-SR04 | VCC | 5V（5 V 電源排） | 5 V | |
+| HC-SR04 | Trig | GPIO18 | 3.3 V（訊號） | |
+| HC-SR04 | Echo | GPIO19 | 訊號約 5 V | 見 README 的「尚待改善之處」 |
 | HC-SR04 | GND | GND | 0 V | |
-| DHT11 | DATA (chân S) | GPIO4 | 3,3 V | module xanh 3 chân |
-| DHT11 | VCC (+) | 3V3 | 3,3 V | |
-| DHT11 | GND (−) | GND | 0 V | |
-| LED RGB | Đỏ (qua 220 Ω) | GPIO16 | 3,3 V | |
-| LED RGB | Xanh lá (qua 220 Ω) | GPIO17 | 3,3 V | |
-| LED RGB | Xanh dương (qua 220 Ω) | GPIO5 | 3,3 V | |
-| LED RGB | Cực âm chung | GND | 0 V | |
-| Còi buzzer thụ động | I/O | GPIO25 | 3,3 V | mức nghỉ là HIGH; âm lượng chỉnh bằng độ rộng xung PWM |
-| Còi buzzer thụ động | VCC | 3V3 | 3,3 V | |
-| Rơ-le | IN | GPIO26 | 3,3 V (tín hiệu) | kích mức cao |
-| Rơ-le | VCC | 5V | 5 V | |
-| Rơ-le | GND | GND | 0 V | |
-| Máy bơm | dây đỏ | cực NO của rơ-le | 5 V | |
-| Máy bơm | dây đen | GND | 0 V | |
-| Rơ-le | COM | thanh nguồn 5 V | 5 V | |
+| DHT11 | DATA（S 腳） | GPIO4 | 3.3 V | 藍色 3 腳模組 |
+| DHT11 | VCC（+） | 3V3 | 3.3 V | |
+| DHT11 | GND（−） | GND | 0 V | |
+| RGB LED | 紅（經 220 Ω） | GPIO16 | 3.3 V | |
+| RGB LED | 綠（經 220 Ω） | GPIO17 | 3.3 V | |
+| RGB LED | 藍（經 220 Ω） | GPIO5 | 3.3 V | |
+| RGB LED | 共陰極 | GND | 0 V | |
+| 被動式蜂鳴器 | I/O | GPIO25 | 3.3 V | 閒置電位為 HIGH；音量以 PWM 工作比調整 |
+| 被動式蜂鳴器 | VCC | 3V3 | 3.3 V | |
+| 繼電器 | IN | GPIO26 | 3.3 V（訊號） | 高電位觸發 |
+| 繼電器 | VCC | 5V | 5 V | |
+| 繼電器 | GND | GND | 0 V | |
+| 水泵 | 紅線 | 繼電器 NO 端 | 5 V | |
+| 水泵 | 黑線 | GND | 0 V | |
+| 繼電器 | COM | 5 V 電源排 | 5 V | |
 
-## An toàn
+## 安全注意事項
 
-- Thanh 3V3 và thanh 5V **không bao giờ được nối với nhau**.
-- Khi không có nước, dây COM của rơ-le được rút ra, máy bơm không có điện; chỉ nghe tiếng "tách" của rơ-le và nhìn đèn chỉ thị để biết nó đã đóng.
-- Chỉ bật bơm khi có nước và có người đứng cạnh giám sát.
+- 3V3 電源排與 5V 電源排**絕對不可以相接**。
+- 沒有水的時候，把繼電器的 COM 線拔掉，水泵就沒有電；只會聽到繼電器的「喀」聲並看到指示燈亮，
+  以確認繼電器有吸合。
+- 只有在有水、而且有人在旁邊監看的時候，才接上 COM 線讓水泵運轉。
