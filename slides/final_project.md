@@ -124,9 +124,9 @@ Wi-Fi → broker `mqtt.clearsky.idv.tw` 連接埠 8883（TLS）。**伺服器規
 
 # 8. 展示截圖：Node-RED flow 與儀表板
 
-![](img/flow.jpg)
+![](img/flow_final.png)
 
-*Node-RED flow 截圖是 12/18 的前一版（硬體相同、主題不同）；最終版 flow 為 `node-red/flow.json`，下一頁是最終版的真實儀表板。*
+*最終版 `flow.json` 在 Node-RED 編輯器中的畫面（34 個節點）。此圖用獨立的暫時 Node-RED 載入、未連線 broker，所以沒有連線狀態；連線真實開發板的結果見下一頁。*
 
 ---
 
