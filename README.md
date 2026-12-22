@@ -155,7 +155,7 @@ uv run src/main.py                                 # 選單：1 接收並存檔�
 
 參考資料：課程各週投影片（MQTT、Node-RED Dashboard 2.0）；MicroPython `umqtt.simple` 文件；`paho-mqtt` 2.x 文件；`uv` 文件。
 
-**AI 使用聲明：** 使用的工具是 Claude（Claude Code，產生程式與文件草稿、協助草擬簡報與影片講稿、除錯）與 ChatGPT（只用於檢查）。影片中的說明是學生本人以自己的聲音錄製，沒有 AI 配音。
+**AI 使用聲明：** 使用的工具是 Claude（Claude Code，產生程式與文件草稿、協助草擬簡報與影片講稿、除錯）與 ChatGPT（檢查 GitHub 儲存庫並指出缺漏；提供錄影時參考的中文句子、拼音與錄影步驟建議）。影片中的說明是學生本人以自己的聲音錄製，沒有 AI 配音。
 具體內容（AI 做了什麼、沒做什麼、學生自己做並驗證了什麼）見 [docs/ai_declaration.md](docs/ai_declaration.md)，與簡報最後一頁相同。
 
 測試案例與結果：[docs/test_cases.md](docs/test_cases.md)。
